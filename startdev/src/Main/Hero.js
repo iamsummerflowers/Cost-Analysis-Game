@@ -1,55 +1,69 @@
 import React from 'react';
 import '../App.css';
 
-import {defaultConfig} from '../Data/defaultConfig';
+import {THEMES} from '../Data/Themes';
+import {Icons} from '../Data/Icons';
 
-import Button from '../UIE/Button.js';
+// import Button from '../UIE/Button.js';
 
 
-function Hero({ config = defaultConfig}) {
-      const scrollToSection = (id) => {
-        const element = document.getElementById(id);
-        if (element) element.scrollIntoView({ behavior: 'smooth' });
-      };
+function Hero({ theme, config, onStartGame }) {
       
       return (
-        <section className="xxbg-red-400 h-screen flex items-center justify-center relative overflow-hidden pt-20">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5" />
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
-          
-          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-main mb-6 animate-fade-in-up">
-              {config.hero_headline}
+      <section className="relative overflow-hidden py-20 px-4">
+        <div className="absolute inset-0 grid-blueprint opacity-50" />
+        <div className="max-w-[1200px] mx-auto relative z-10">
+          <div className="text-center animate-fade-in">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style={{ background: theme.surface, border: `1px solid ${theme.border}` }}>
+              <Icons.Calculator />
+              <span className="text-sm font-medium" style={{ color: theme.textMuted }}>Cost Engineering Training Platform</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 font-mono" style={{ color: theme.text }}>
+              {config.game_title || 'Cost Engineering Academy'}
             </h1>
-            <p className="text-xl md:text-2xl text-muted max-w-3xl mx-auto mb-10 animate-fade-in-up animate-delay-100">
-              {config.hero_subhead}
+            <p className="text-xl md:text-2xl mb-8 max-w-2xl mx-auto" style={{ color: theme.textMuted }}>
+              {config.tagline || 'Master the art of quantity takeoff and material estimation through interactive challenges'}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animate-delay-200">
-              <Button size="lg" onClick={() => scrollToSection('contact')}>
-                {config.primary_cta_text}
-              </Button>
-              <Button variant="secondary" size="lg" onClick={() => scrollToSection('about')}>
-                {config.secondary_cta_text}
-              </Button>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button
+                onClick={onStartGame}
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:scale-105"
+                style={{ background: theme.primary, color: '#fff' }}
+              >
+                <Icons.Play />
+                Start Training
+              </button>
+              <a
+                href="#about"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg transition-all"
+                style={{ background: theme.surface, color: theme.text, border: `1px solid ${theme.border}` }}
+              >
+                <Icons.Book />
+                Learn More
+              </a>
             </div>
-            
-            <div className="mt-20 animate-fade-in-up animate-delay-300">
-              <p className="text-muted text-sm mb-4">Trusted by industry leaders</p>
-              <div className="flex flex-wrap justify-center gap-8 opacity-50">
-                {['TechFlow', 'InnovateCo', 'GrowthStack', 'Elevate'].map((company) => (
-                  <span key={company} className="w-fit font-display text-lg text-muted">{company}</span>
-                ))}
+          </div>
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { icon: <Icons.Calculator />, title: 'Quantity Takeoff', desc: 'Convert scope documents into accurate measurements' },
+              { icon: <Icons.Cube />, title: 'Material Estimation', desc: 'Build complete bills of materials with waste factors' },
+              { icon: <Icons.Trophy />, title: 'Scoring & Feedback', desc: 'Track accuracy and improve your estimating skills' }
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="p-6 rounded-xl animate-fade-in"
+                style={{ background: theme.surface, border: `1px solid ${theme.border}`, animationDelay: `${i * 0.1}s` }}
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style={{ background: `${theme.primary}20`, color: theme.primary }}>
+                  {item.icon}
+                </div>
+                <h3 className="text-lg font-semibold mb-2" style={{ color: theme.text }}>{item.title}</h3>
+                <p style={{ color: theme.textMuted }}>{item.desc}</p>
               </div>
-            </div>
+            ))}
           </div>
-          
-          <div className="absolute bottom- left-1/2 -translate-x-1/2 animate-bounce">
-            <svg className="w-6 h-6 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-        </section>
+        </div>
+      </section>
   );
 }
 
