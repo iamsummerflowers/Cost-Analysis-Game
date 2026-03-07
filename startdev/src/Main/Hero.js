@@ -14,7 +14,7 @@ function Hero({ theme, config, onStartGame }) {
         <div className="absolute inset-0 grid-blueprint opacity-50" />
         <div className="max-w-[1200px] mx-auto relative z-10">
           <div className="text-center animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style={{ background: theme.surface, border: `1px solid ${theme.border}` }}>
+            <div className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style={{ background: theme.surface, border: `1px solid ${theme.border}` }}>
               <Icons.Calculator />
               <span className="text-sm font-medium" style={{ color: theme.textMuted }}>Cost Engineering Training Platform</span>
             </div>
@@ -24,10 +24,10 @@ function Hero({ theme, config, onStartGame }) {
             <p className="text-xl md:text-2xl mb-8 max-w-2xl mx-auto" style={{ color: theme.textMuted }}>
               {config.tagline || 'Master the art of quantity takeoff and material estimation through interactive challenges'}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="w-fit flex flex-col sm:flex-row gap-4 justify-center mx-auto">
               <button
                 onClick={onStartGame}
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:scale-105"
+                className="w-fit inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:scale-105"
                 style={{ background: theme.primary, color: '#fff' }}
               >
                 <Icons.Play />
@@ -35,7 +35,7 @@ function Hero({ theme, config, onStartGame }) {
               </button>
               <a
                 href="#about"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg transition-all"
+                className="w-fit inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg transition-all"
                 style={{ background: theme.surface, color: theme.text, border: `1px solid ${theme.border}` }}
               >
                 <Icons.Book />

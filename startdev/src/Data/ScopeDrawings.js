@@ -1,23 +1,39 @@
     export const ScopeDrawings = {
       slab: () => (
-        <svg viewBox="0 0 400 300" className="w-full h-full">
+        <svg viewBox="0 0 400 300" className="w-fit h-full">
           <defs>
             <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
               <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.3"/>
             </pattern>
           </defs>
           <rect width="400" height="300" fill="url(#grid)"/>
-          <rect x="80" y="60" width="240" height="180" fill="none" stroke="currentColor" strokeWidth="2"/>
-          <line x1="80" y1="250" x2="320" y2="250" stroke="currentColor" strokeWidth="1"/>
-          <line x1="80" y1="245" x2="80" y2="255" stroke="currentColor" strokeWidth="1"/>
-          <line x1="320" y1="245" x2="320" y2="255" stroke="currentColor" strokeWidth="1"/>
-          <text x="200" y="270" textAnchor="middle" fill="currentColor" fontSize="12">24'-0"</text>
-          <line x1="330" y1="60" x2="330" y2="240" stroke="currentColor" strokeWidth="1"/>
-          <line x1="325" y1="60" x2="335" y2="60" stroke="currentColor" strokeWidth="1"/>
-          <line x1="325" y1="240" x2="335" y2="240" stroke="currentColor" strokeWidth="1"/>
-          <text x="360" y="155" textAnchor="middle" fill="currentColor" fontSize="12" transform="rotate(90, 360, 155)">24'-0"</text>
-          <text x="200" y="155" textAnchor="middle" fill="currentColor" fontSize="14" fontWeight="bold">576 SF</text>
-          <text x="200" y="175" textAnchor="middle" fill="currentColor" fontSize="10">4" CONC. SLAB</text>
+          
+            {/* main slab outline */}
+          <rect x="80" y="60" width="240" height="180" fill="none" stroke="red" strokeWidth="2"/>
+
+          {/* horizontal dimension line */}
+          <line x1="80" y1="250" x2="320" y2="250" stroke="pink" strokeWidth="1"/>
+          
+           {/* side boundary dimension lines */}
+          <line x1="80" y1="245" x2="80" y2="255" stroke="pink" strokeWidth="1"/>
+          <line x1="320" y1="245" x2="320" y2="255" stroke="pink" strokeWidth="1"/>
+
+          {/* horizontal dimension */}
+          <text x="200" y="270" textAnchor="middle" fill="pink" fontSize="12">24'-0"</text>
+
+          {/* vertical dimension line */}
+          <line x1="330" y1="60" x2="330" y2="240" stroke="yellow" strokeWidth="1"/>
+          <line x1="345" y1="60" x2="345" y2="240" stroke="currentColor" strokeWidth="2"/>
+
+           {/* side boundary dimension lines */}
+          <line x1="325" y1="60" x2="335" y2="60" stroke="yellow" strokeWidth="1"/>
+          <line x1="325" y1="240" x2="335" y2="240" stroke="yellow" strokeWidth="1"/>
+
+          {/* vertical dimension */}
+          <text x="360" y="155" textAnchor="middle" fill="yellow" fontSize="12" transform="rotate(90, 360, 155)">24'-0"</text>
+          
+          <text x="200" y="155" textAnchor="middle" fill="red" fontSize="14" fontWeight="bold">576 SF</text>
+          <text x="200" y="175" textAnchor="middle" fill="red" fontSize="10">4" CONC. SLAB</text>
         </svg>
       ),
       framing: () => (

@@ -61,7 +61,7 @@ function ScopeViewer ({ theme, level, zoomLevel, onZoomChange }) {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onZoomChange(Math.max(50, zoomLevel - 25))}
-                className="p-2 rounded-lg transition-colors"
+                className="w-fit p-2 rounded-lg transition-colors"
                 style={{ background: theme.bg, color: theme.textMuted }}
                 title="Zoom out"
               >
@@ -70,7 +70,7 @@ function ScopeViewer ({ theme, level, zoomLevel, onZoomChange }) {
               <span className="text-sm font-mono w-16 text-center" style={{ color: theme.text }}>{zoomLevel}%</span>
               <button
                 onClick={() => onZoomChange(Math.min(200, zoomLevel + 25))}
-                className="p-2 rounded-lg transition-colors"
+                className="w-fit p-2 rounded-lg transition-colors"
                 style={{ background: theme.bg, color: theme.textMuted }}
                 title="Zoom in"
               >
@@ -78,7 +78,7 @@ function ScopeViewer ({ theme, level, zoomLevel, onZoomChange }) {
               </button>
               <button
                 onClick={handleReset}
-                className="p-2 rounded-lg transition-colors text-xs"
+                className="w-fit p-2 rounded-lg transition-colors text-xs"
                 style={{ background: theme.bg, color: theme.textMuted }}
                 title="Reset zoom and pan"
               >

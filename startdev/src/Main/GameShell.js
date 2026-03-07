@@ -9,7 +9,10 @@ import {MATERIALS_CATALOG} from '../Data/MaterialsCatelog.js';
 import ScopeViewer from '../Main/ScopeViewer.js';
 import TakeoffPanel from '../Main/TakeoffPanel.js';
 import MaterialsBuilder from '../Main/MaterialsBuilder.js';
-// import EstimateSummary from '../Main/EstimateSummary.js';
+import EstimateSummary from '../Main/EstimateSummary.js';
+import AssumptionsLog from '../Main/AssumptionsLog.js';
+import SubmitAndScore from '../Main/SubmitAndScore.js';
+import FeedbackReport from '../Main/FeedbackReport.js';
 
 
 
@@ -221,13 +224,13 @@ function GameShell({ theme, level, onBack, onComplete, completedLevels }) {
               <div className="flex items-center gap-4">
                 <button
                   onClick={onBack}
-                  className="p-2 rounded-lg transition-colors"
+                  className="w-fit p-2 rounded-lg transition-colors"
                   style={{ background: theme.surface, color: theme.textMuted }}
                 >
                   <Icons.ArrowLeft />
                 </button>
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="w-fit flex items-center gap-2">
                     <span className="text-sm font-mono px-2 py-1 rounded" style={{ background: theme.surface, color: theme.textMuted }}>
                       Level {level.id}
                     </span>
@@ -243,7 +246,7 @@ function GameShell({ theme, level, onBack, onComplete, completedLevels }) {
               </div>
               <button
                 onClick={() => setShowHints(!showHints)}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors"
+                className="w-fit mx-20 flex items-center gap-2 px-4 py-2 rounded-lg transition-colors"
                 style={{ background: showHints ? theme.primary : theme.surface, color: showHints ? '#fff' : theme.textMuted }}
               >
                 <Icons.Info />
@@ -257,8 +260,8 @@ function GameShell({ theme, level, onBack, onComplete, completedLevels }) {
                 <h4 className="font-semibold mb-2" style={{ color: theme.primary }}>Hints</h4>
                 <ul className="space-y-1">
                   {level.hints.map((hint, i) => (
-                    <li key={i} className="text-sm flex items-start gap-2" style={{ color: theme.text }}>
-                      <span style={{ color: theme.primary }}>•</span> {hint}
+                    <li key={i} className="w-fit text-sm flex items-start gap-2" style={{ color: theme.text }}>
+                      <span className="w-fit" style={{ color: theme.primary }}>•</span> {hint}
                     </li>
                   ))}
                 </ul>
@@ -273,7 +276,7 @@ function GameShell({ theme, level, onBack, onComplete, completedLevels }) {
               </h4>
               <div className="flex flex-wrap gap-2">
                 {level.learningGoals.map((goal, i) => (
-                  <span key={i} className="text-sm px-3 py-1 rounded-full" style={{ background: theme.bg, color: theme.textMuted }}>
+                  <span key={i} className="w-fit text-sm px-3 py-1 rounded-full" style={{ background: theme.bg, color: theme.textMuted }}>
                     {goal}
                   </span>
                 ))}

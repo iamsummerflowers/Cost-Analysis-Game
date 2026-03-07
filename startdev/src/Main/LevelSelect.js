@@ -1,39 +1,67 @@
 import React from 'react';
 import '../App.css';
 
-import {defaultConfig} from '../Data/defaultConfig.js';
+import {Icons} from '../Data/Icons';
+import {LEVELS_DATA} from '../Data/LevelsData';
 
-import Card from '../UIE/Card.js';
-import SectionTitle from '../UIE/SectionTitle.js';
 
-function LevelSelect({ config = defaultConfig}) {
+function LevelSelect({ theme, completedLevels, onSelectLevel, onBack }) {
 
         return (
-      <section id="about" className="py-24 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionTitle subtitle={config.about.mission}>
-            About Us
-          </SectionTitle>
-          
-          <p className="text-center text-muted text-lg max-w-3xl mx-auto mb-16">
-            {config.about.description}
-          </p>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {config.about.features.map((feature, index) => (
-              <Card key={index} className={`animate-fade-in-up animate-delay-${(index + 1) * 100}`}>
-                <div className="text-5xl mb-4">{feature.icon}</div>
-                <h3 className="font-display text-xl font-semibold text-main mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-muted">
-                  {feature.description}
-                </p>
-              </Card>
-            ))}
+      <div className="py-12 px-4">
+        <div className="max-w-[1200px] mx-auto">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-lg transition-colors"
+            style={{ color: theme.textMuted }}
+          >
+            <Icons.ArrowLeft />
+            Back to Home
+          </button>
+          <h2 className="text-3xl font-bold mb-8 font-mono" style={{ color: theme.text }}>Select a Level</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {LEVELS_DATA.map((level, i) => {
+              const isCompleted = completedLevels.includes(level.id);
+              return (
+                <button
+                  key={level.id}
+                  onClick={() => onSelectLevel(level.id)}
+                  className={`p-6 rounded-xl text-left transition-all hover:scale-102 cursor-pointer animate-fade-in`}
+                  style={{ 
+                    background: theme.surface, 
+                    border: `2px solid ${isCompleted ? theme.success : theme.border}`,
+                    animationDelay: `${i * 0.05}s`
+                  }}
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <span className="w-fit text-sm font-mono px-2 py-1 rounded" style={{ background: theme.bg, color: theme.textMuted }}>
+                      Level {level.id}
+                    </span>
+                    {isCompleted && (
+                      <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ background: theme.success, color: '#fff' }}>
+                        <Icons.Check />
+                      </div>
+                    )}
+                  </div>
+                  <h3 className="text-xl font-semibold mb-2" style={{ color: theme.text }}>{level.name}</h3>
+                  <p className="text-sm mb-4" style={{ color: theme.textMuted }}>{level.description}</p>
+                  <div className="w-fit flex items-center gap-2">
+                    <span className="text-xs px-2 py-1 rounded-full" style={{ 
+                      background: level.difficulty === 'Beginner' ? `${theme.success}20` : level.difficulty === 'Intermediate' ? `${theme.warning}20` : `${theme.danger}20`,
+                      color: level.difficulty === 'Beginner' ? theme.success : level.difficulty === 'Intermediate' ? theme.warning : theme.danger
+                    }}>
+                      {level.difficulty}
+                    </span>
+                    <span className="text-xs" style={{ color: theme.textMuted }}>
+                      {level.maxScore} pts
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
-      </section>
+      </div>
         );
 }
 

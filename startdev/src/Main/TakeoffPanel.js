@@ -44,7 +44,7 @@ function TakeoffPanel ({ theme, level, takeoffData, onUpdateTakeoff }) {
 
       return (
         <div className="rounded-xl overflow-hidden" style={{ background: theme.surface, border: `1px solid ${theme.border}` }}>
-          <div className="p-4" style={{ borderBottom: `1px solid ${theme.border}` }}>
+          <div className="xxbg-red-400 p-4" style={{ borderBottom: `1px solid ${theme.border}` }}>
             <h3 className="font-semibold font-mono" style={{ color: theme.text }}>Quantity Takeoff</h3>
             <p className="text-sm mt-1" style={{ color: theme.textMuted }}>Enter measurements from the scope</p>
           </div>
@@ -58,13 +58,13 @@ function TakeoffPanel ({ theme, level, takeoffData, onUpdateTakeoff }) {
                     value={takeoffData[item.id]?.quantity || ''}
                     onChange={(e) => handleQuantityChange(item.id, e.target.value)}
                     placeholder="0"
-                    className="flex-1 px-3 py-2 rounded-lg font-mono text-right"
+                    className="w-fit flex-1 px-3 py-2 rounded-lg font-mono text-right"
                     style={{ background: theme.bg, border: `1px solid ${theme.border}`, color: theme.text }}
                   />
                   <select
                     value={takeoffData[item.id]?.unit || item.expectedUnit}
                     onChange={(e) => handleUnitChange(item.id, e.target.value)}
-                    className="px-3 py-2 rounded-lg font-mono"
+                    className="w-fit px-3 py-2 rounded-lg font-mono"
                     style={{ background: theme.bg, border: `1px solid ${theme.border}`, color: theme.text }}
                   >
                     {UNITS.map(unit => (
@@ -75,15 +75,15 @@ function TakeoffPanel ({ theme, level, takeoffData, onUpdateTakeoff }) {
               </div>
             ))}
             {customItems.map((item) => (
-              <div key={item.id} className="space-y-2 animate-fade-in">
-                <div className="flex items-center justify-between">
+              <div key={item.id} className="xw-fit space-y-2 animate-fade-in">
+                <div className="xw-fit flex items-center justify-between">
                   <input
                     type="text"
                     defaultValue={item.name}
                     className="text-sm font-medium bg-transparent border-none"
                     style={{ color: theme.text }}
                   />
-                  <button onClick={() => removeCustomItem(item.id)} style={{ color: theme.danger }}>
+                  <button className="w-fit my-2" onClick={() => removeCustomItem(item.id)} style={{ color: theme.danger }}>
                     <Icons.Trash />
                   </button>
                 </div>
@@ -93,13 +93,13 @@ function TakeoffPanel ({ theme, level, takeoffData, onUpdateTakeoff }) {
                     value={takeoffData[item.id]?.quantity || ''}
                     onChange={(e) => handleQuantityChange(item.id, e.target.value)}
                     placeholder="0"
-                    className="flex-1 px-3 py-2 rounded-lg font-mono text-right"
+                    className="w-fit flex-1 px-3 py-2 rounded-lg font-mono text-right"
                     style={{ background: theme.bg, border: `1px solid ${theme.border}`, color: theme.text }}
                   />
                   <select
                     value={takeoffData[item.id]?.unit || 'EA'}
                     onChange={(e) => handleUnitChange(item.id, e.target.value)}
-                    className="px-3 py-2 rounded-lg font-mono"
+                    className="w-fit px-3 py-2 rounded-lg font-mono"
                     style={{ background: theme.bg, border: `1px solid ${theme.border}`, color: theme.text }}
                   >
                     {UNITS.map(unit => (

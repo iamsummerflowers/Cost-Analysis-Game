@@ -10,6 +10,31 @@ import {MATERIALS_CATALOG} from '../Data/MaterialsCatelog.js';
 
 
 function MaterialsBuilder ({ theme, materialsData, onUpdateMaterials }) {
+
+    // ============  HELPERS ============
+
+
+    const getMaterialById = (id) => {
+      for (const category of Object.values(MATERIALS_CATALOG)) {
+        const material = category.find(m => m.id === id);
+        if (material) return material;
+      }
+      return null;
+    };
+
+    const applyWasteAndRounding = (baseQty, wastePercent, packSize = 1) => {
+      const withWaste = baseQty * (1 + wastePercent / 100);
+      return Math.ceil(withWaste / packSize) * packSize;
+    };
+
+
+    const formatCurrency = (amount) => {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+    };
+
+    // ============  HELPERS ABOVE ============
+
+
       const [expandedCategory, setExpandedCategory] = useState('lumber');
       const [assemblyInputs, setAssemblyInputs] = useState({});
 
@@ -67,26 +92,7 @@ function MaterialsBuilder ({ theme, materialsData, onUpdateMaterials }) {
         setAssemblyInputs({ ...assemblyInputs, [assemblyId]: 0 });
       };
 
-    // ============  HELPERS ============
 
-
-    const getMaterialById = (id) => {
-      for (const category of Object.values(MATERIALS_CATALOG)) {
-        const material = category.find(m => m.id === id);
-        if (material) return material;
-      }
-      return null;
-    };
-
-    const applyWasteAndRounding = (baseQty, wastePercent, packSize = 1) => {
-      const withWaste = baseQty * (1 + wastePercent / 100);
-      return Math.ceil(withWaste / packSize) * packSize;
-    };
-
-
-    const formatCurrency = (amount) => {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
-    };
 
       return (
         <div className="rounded-xl overflow-hidden" style={{ background: theme.surface, border: `1px solid ${theme.border}` }}>
@@ -102,8 +108,8 @@ function MaterialsBuilder ({ theme, materialsData, onUpdateMaterials }) {
               {Object.values(ASSEMBLIES).slice(0, 4).map(assembly => (
                 <div key={assembly.id} className="p-3 rounded-lg" style={{ background: theme.bg }}>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium" style={{ color: theme.text }}>{assembly.name}</span>
-                    <span className="text-xs px-2 py-1 rounded" style={{ background: theme.surface, color: theme.textMuted }}>
+                    <span className="w-fit text-sm font-medium" style={{ color: theme.text }}>{assembly.name}</span>
+                    <span className="w-fit text-xs px-2 py-1 rounded" style={{ background: theme.surface, color: theme.textMuted }}>
                       {assembly.defaultWaste}% waste
                     </span>
                   </div>
@@ -118,7 +124,7 @@ function MaterialsBuilder ({ theme, materialsData, onUpdateMaterials }) {
                     />
                     <button
                       onClick={() => applyAssembly(assembly.id)}
-                      className="px-4 py-2 rounded text-sm font-medium transition-colors"
+                      className="w-fit px-4 py-2 rounded text-sm font-medium transition-colors"
                       style={{ background: theme.primary, color: '#fff' }}
                     >
                       Apply
@@ -137,7 +143,7 @@ function MaterialsBuilder ({ theme, materialsData, onUpdateMaterials }) {
                 <button
                   key={category}
                   onClick={() => setExpandedCategory(category)}
-                  className="px-3 py-1 rounded-full text-xs font-medium transition-colors capitalize"
+                  className="w-fit px-3 py-1 rounded-full text-xs font-medium transition-colors capitalize"
                   style={{ 
                     background: expandedCategory === category ? theme.primary : theme.bg,
                     color: expandedCategory === category ? '#fff' : theme.textMuted
@@ -183,13 +189,13 @@ function MaterialsBuilder ({ theme, materialsData, onUpdateMaterials }) {
                           <div className="text-sm font-medium" style={{ color: theme.text }}>{material.name}</div>
                           <div className="text-xs" style={{ color: theme.textMuted }}>{material.unit}</div>
                         </div>
-                        <button onClick={() => removeMaterial(material.id)} style={{ color: theme.danger }}>
+                        <button className="w-fit" onClick={() => removeMaterial(material.id)} style={{ color: theme.danger }}>
                           <Icons.X />
                         </button>
                       </div>
-                      <div className="grid grid-cols-5 gap-2">
+                      <div className="xbg-red-500 grid grid-cols-5 gap-2 items-center">
                         <div>
-                          <label className="text-xs" style={{ color: theme.textMuted }}>Qty</label>
+                          <label className="xbg-red-500 text-xs" style={{ color: theme.textMuted }}>Qty</label>
                           <input
                             type="number"
                             value={material.quantity}
@@ -199,7 +205,7 @@ function MaterialsBuilder ({ theme, materialsData, onUpdateMaterials }) {
                           />
                         </div>
                         <div>
-                          <label className="text-xs flex items-center gap-1" style={{ color: wasteWarning ? theme.warning : theme.textMuted }}>
+                          <label className="text-xs " style={{ color: wasteWarning ? theme.warning : theme.textMuted }}>
                             Waste %
                             {wasteWarning && <Icons.Warning />}
                           </label>
